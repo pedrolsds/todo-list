@@ -1,0 +1,12 @@
+# Arquivos compilados do Maven
+target/
+
+# Arquivos de classe e pacotes Java
+*.class
+*.jar
+*.war
+
+# Configurações locais do VS Code e do sistema
+.vscode/
+.DS_Store
+Thumbs.db
