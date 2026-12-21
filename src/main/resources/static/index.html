@@ -8,21 +8,65 @@
 </head>
 <body>
     <main class="container">
-        <h1>Minhas Tarefas</h1>
+        <header class="topo">
+            <div>
+                <h1>Minhas Tarefas</h1>
+                <p id="data-hoje" class="subtitulo"></p>
+            </div>
+            <button type="button" id="btn-tema" class="btn-tema" title="Alternar tema" aria-label="Alternar tema">
+                <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                </svg>
+                <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+            </button>
+        </header>
 
-        <form id="form-tarefa">
+        <section class="progresso-box" aria-label="Progresso das tarefas">
+            <div class="progresso-info">
+                <span id="resumo-texto">Nenhuma tarefa ainda</span>
+                <span id="resumo-porcentagem" class="progresso-valor">0%</span>
+            </div>
+            <div class="barra-progresso">
+                <div id="barra-preenchimento" class="barra-preenchimento"></div>
+            </div>
+        </section>
+
+        <form id="form-tarefa" class="form-tarefa">
             <input
                 type="text"
                 id="input-tarefa"
-                placeholder="Digite uma nova tarefa..."
+                placeholder="Adicionar uma nova tarefa..."
                 autocomplete="off"
+                maxlength="160"
                 required
             >
-            <button type="submit">Adicionar</button>
+            <button type="submit" id="btn-adicionar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <span>Adicionar</span>
+            </button>
         </form>
 
-        <ul id="lista-tarefas"></ul>
+        <nav class="filtros" aria-label="Filtrar tarefas">
+            <button type="button" class="btn-filtro ativo" data-filtro="todas">
+                Todas <span class="badge" id="cont-todas">0</span>
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="pendentes">
+                Pendentes <span class="badge" id="cont-pendentes">0</span>
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="concluidas">
+                Concluídas <span class="badge" id="cont-concluidas">0</span>
+            </button>
+        </nav>
+
+        <ul id="lista-tarefas" class="lista-tarefas"></ul>
     </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
