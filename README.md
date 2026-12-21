@@ -1,20 +1,27 @@
 # Todo-List em Java
 
-Aplicação de gerenciamento de tarefas desenvolvida em Java com foco em orientação a objetos, organização em camadas e boas práticas de versionamento.
+Aplicação web de gerenciamento de tarefas desenvolvida em Java com Spring Boot, organização em camadas, boas práticas de versionamento e interface em HTML, CSS e JavaScript.
 
 ## Funcionalidades
 
-- [ ] Adicionar novas tarefas
-- [ ] Listar todas as tarefas
-- [ ] Marcar tarefas como concluídas
-- [ ] Remover tarefas
+- [x] Adicionar novas tarefas
+- [x] Listar todas as tarefas
+- [x] Marcar tarefas como concluídas
+- [x] Remover tarefas
+- [x] API REST integrada à interface web
 
 ## Estrutura do Projeto
 
 ```text
-src/main/java/br/com/todolist/
-├── model/        # Modelos e entidades (ex: Tarefa)
-├── repository/   # Armazenamento e acesso aos dados
-├── service/      # Regras de negócio da aplicação
-└── Main.java     # Ponto de entrada do programa
+src/main/
+├── java/br/com/todolist/
+│   ├── controller/       # Endpoints REST (TarefaController)
+│   ├── model/            # Modelos e entidades (Tarefa)
+│   ├── repository/       # Armazenamento em memória (TarefaRepository)
+│   ├── service/          # Regras de negócio (TarefaService)
+│   └── Main.java         # Ponto de entrada do Spring Boot
+└── resources/static/
+    ├── index.html        # Estrutura da interface
+    ├── style.css         # Estilização
+    └── script.js         # Integração com a API via fetch
 ```

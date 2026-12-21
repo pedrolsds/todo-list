@@ -2,14 +2,22 @@ package br.com.todolist.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import br.com.todolist.model.Tarefa;
 import br.com.todolist.repository.TarefaRepository;
 
+@Service
+
 public class TarefaService {
-    private TarefaRepository repository = new TarefaRepository();
+    private final TarefaRepository repository;
     private int proximoId = 1;
 
-    public void AdicionarTarefa(String descricao){
+     public TarefaService(TarefaRepository repository) {
+        this.repository = repository;
+    }
+
+    public void adicionarTarefa(String descricao){
         if (descricao == null || descricao.trim().isEmpty()){
             return;
         }

@@ -3,7 +3,11 @@ package br.com.todolist.repository;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import br.com.todolist.model.Tarefa;
+
+@Repository
 
 public class TarefaRepository {
     private List<Tarefa> tarefas = new ArrayList<>();

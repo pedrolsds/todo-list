@@ -11,6 +11,9 @@ public class Tarefa {
         this.concluida = false;
     }
 
+    public Tarefa() {
+    }
+
     public int getId() {
         return id;
     }
