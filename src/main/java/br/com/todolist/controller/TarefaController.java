@@ -30,14 +30,20 @@ public class TarefaController {
     }
 
     @PostMapping
-    public void adicionarTarefa(@RequestBody Tarefa novaTarefa) {
-        service.adicionarTarefa(novaTarefa.getDescricao());
+    public boolean adicionarTarefa(@RequestBody Tarefa novaTarefa) {
+        return service.adicionarTarefa(novaTarefa.getDescricao(), novaTarefa.getHoraInicio(), novaTarefa.getHoraFim());
     }
 
-    @PutMapping("/{id}/concluir")
-    public boolean concluirTarefa(@PathVariable int id) {
-        return service.concluirTarefa(id);
+    @PutMapping("/{id}/alternar")
+    public boolean alternarConclusao(@PathVariable int id) {
+        return service.alternarConclusao(id);
     }
+
+    @PutMapping("/{id}")
+    public boolean editarTarefa(@PathVariable int id, @RequestBody Tarefa dadosAtualizados) {
+        return service.editarTarefa(id, dadosAtualizados.getDescricao(), dadosAtualizados.getHoraInicio(), dadosAtualizados.getHoraFim());
+    }
+
 
     @DeleteMapping("/{id}")
     public boolean removerTarefa(@PathVariable int id) {
