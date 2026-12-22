@@ -35,20 +35,34 @@
         </section>
 
         <form id="form-tarefa" class="form-tarefa">
-            <input
-                type="text"
-                id="input-tarefa"
-                placeholder="Adicionar uma nova tarefa..."
-                autocomplete="off"
-                maxlength="160"
-                required
-            >
-            <button type="submit" id="btn-adicionar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14"/>
-                </svg>
-                <span>Adicionar</span>
-            </button>
+            <div class="form-linha-principal">
+                <input
+                    type="text"
+                    id="input-tarefa"
+                    placeholder="Adicionar uma nova tarefa..."
+                    autocomplete="off"
+                    maxlength="160"
+                    required
+                >
+                <button type="submit" id="btn-adicionar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>Adicionar</span>
+                </button>
+            </div>
+
+            <div class="form-horarios">
+                <label class="campo-hora" for="input-inicio">
+                    <span>Início</span>
+                    <input type="time" id="input-inicio">
+                </label>
+                <label class="campo-hora" for="input-fim">
+                    <span>Término</span>
+                    <input type="time" id="input-fim">
+                </label>
+                <span class="hora-opcional">Horários opcionais</span>
+            </div>
         </form>
 
         <nav class="filtros" aria-label="Filtrar tarefas">

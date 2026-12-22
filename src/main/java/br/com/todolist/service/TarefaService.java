@@ -1,7 +1,9 @@
 package br.com.todolist.service;
 
+import java.time.LocalTime;
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import br.com.todolist.model.Tarefa;
@@ -11,37 +13,62 @@ import br.com.todolist.repository.TarefaRepository;
 
 public class TarefaService {
     private final TarefaRepository repository;
-    private int proximoId = 1;
 
      public TarefaService(TarefaRepository repository) {
         this.repository = repository;
     }
 
-    public void adicionarTarefa(String descricao){
+    public boolean adicionarTarefa(String descricao, LocalTime horaInicio, LocalTime horaFim){
         if (descricao == null || descricao.trim().isEmpty()){
-            return;
+            return false;
         }
-        Tarefa tarefa = new Tarefa(proximoId++, descricao);
-        repository.salvarTarefa(tarefa);
+
+        if (horaInicio != null && horaFim != null && horaFim.isBefore(horaInicio)) {
+            return false; // Impede término antes do início
+        }
+        Tarefa tarefa = new Tarefa(descricao.trim(), horaInicio, horaFim);
+        repository.save(tarefa);
+        return true;
     }
 
     public List<Tarefa> listarTarefas(){
-        return repository.listarTodas();
+        return repository.findAll(Sort.by("id"));
     }
 
-    public boolean concluirTarefa(int id){
-        Tarefa tarefa = repository.buscarPorId(id);
+    public boolean alternarConclusao(int id){
+        Tarefa tarefa = repository.findById(id).orElse(null);
         if(tarefa != null){
-            tarefa.setConcluida(true);
+            tarefa.setConcluida(!tarefa.isConcluida());
+            repository.save(tarefa);
             return true;
         }
         return false;
     }
 
+    public boolean editarTarefa(int id, String novaDescricao, LocalTime horaInicio, LocalTime horaFim){
+        if (novaDescricao == null || novaDescricao.trim().isEmpty()){
+            return false;
+        }
+
+        if (horaInicio != null && horaFim != null && horaFim.isBefore(horaInicio)) {
+            return false;
+        }
+        Tarefa tarefa = repository.findById(id).orElse(null);
+        if(tarefa == null){
+            return false;
+        }
+        tarefa.setDescricao(novaDescricao.trim());
+        tarefa.setHoraInicio(horaInicio);
+        tarefa.setHoraFim(horaFim);
+        repository.save(tarefa);
+
+        return true;
+    }
+
     public boolean removerTarefa(int id){
-        Tarefa tarefa = repository.buscarPorId(id);
+        Tarefa tarefa = repository.findById(id).orElse(null);
         if(tarefa != null){
-            repository.remover(tarefa);
+            repository.delete(tarefa);
             return true;
         }
         return false;

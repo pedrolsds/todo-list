@@ -10,3 +10,6 @@ target/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Variáveis de ambiente locais
+.env
