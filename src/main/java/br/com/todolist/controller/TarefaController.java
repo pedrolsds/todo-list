@@ -1,7 +1,9 @@
 package br.com.todolist.controller;
 
+import java.net.URI;
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,13 +13,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.todolist.model.Tarefa;
+import br.com.todolist.dto.TarefaRequest;
+import br.com.todolist.dto.TarefaResponse;
 import br.com.todolist.service.TarefaService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/tarefas")
-
 public class TarefaController {
+
     private final TarefaService service;
 
     public TarefaController(TarefaService service) {
@@ -25,29 +29,30 @@ public class TarefaController {
     }
 
     @GetMapping
-    public List<Tarefa> listarTarefas() {
-        return service.listarTarefas();
+    public ResponseEntity<List<TarefaResponse>> listarTarefas() {
+        return ResponseEntity.ok(service.listarTarefas());
     }
 
     @PostMapping
-    public boolean adicionarTarefa(@RequestBody Tarefa novaTarefa) {
-        return service.adicionarTarefa(novaTarefa.getDescricao(), novaTarefa.getHoraInicio(), novaTarefa.getHoraFim());
+    public ResponseEntity<TarefaResponse> adicionarTarefa(@Valid @RequestBody TarefaRequest request) {
+        TarefaResponse criada = service.adicionarTarefa(request);
+        URI location = URI.create("/tarefas/" + criada.id());
+        return ResponseEntity.created(location).body(criada);
     }
 
     @PutMapping("/{id}/alternar")
-    public boolean alternarConclusao(@PathVariable int id) {
-        return service.alternarConclusao(id);
+    public ResponseEntity<TarefaResponse> alternarConclusao(@PathVariable int id) {
+        return ResponseEntity.ok(service.alternarConclusao(id));
     }
 
     @PutMapping("/{id}")
-    public boolean editarTarefa(@PathVariable int id, @RequestBody Tarefa dadosAtualizados) {
-        return service.editarTarefa(id, dadosAtualizados.getDescricao(), dadosAtualizados.getHoraInicio(), dadosAtualizados.getHoraFim());
+    public ResponseEntity<TarefaResponse> editarTarefa(@PathVariable int id, @Valid @RequestBody TarefaRequest request) {
+        return ResponseEntity.ok(service.editarTarefa(id, request));
     }
-
 
     @DeleteMapping("/{id}")
-    public boolean removerTarefa(@PathVariable int id) {
-        return service.removerTarefa(id);
+    public ResponseEntity<Void> removerTarefa(@PathVariable int id) {
+        service.removerTarefa(id);
+        return ResponseEntity.noContent().build();
     }
-
 }

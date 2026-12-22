@@ -6,71 +6,73 @@ import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import br.com.todolist.dto.TarefaRequest;
+import br.com.todolist.dto.TarefaResponse;
+import br.com.todolist.exception.HorarioInvalidoException;
+import br.com.todolist.exception.TarefaNaoEncontradaException;
 import br.com.todolist.model.Tarefa;
 import br.com.todolist.repository.TarefaRepository;
 
 @Service
-
 public class TarefaService {
+
     private final TarefaRepository repository;
 
-     public TarefaService(TarefaRepository repository) {
+    public TarefaService(TarefaRepository repository) {
         this.repository = repository;
     }
 
-    public boolean adicionarTarefa(String descricao, LocalTime horaInicio, LocalTime horaFim){
-        if (descricao == null || descricao.trim().isEmpty()){
-            return false;
-        }
+    public TarefaResponse adicionarTarefa(TarefaRequest request) {
+        validarHorarios(request.horaInicio(), request.horaFim());
 
+        Tarefa tarefa = new Tarefa(
+                request.descricao().trim(),
+                request.horaInicio(),
+                request.horaFim()
+        );
+        Tarefa salva = repository.save(tarefa);
+        return TarefaResponse.from(salva);
+    }
+
+    public List<TarefaResponse> listarTarefas() {
+        return repository.findAll(Sort.by("id"))
+                .stream()
+                .map(TarefaResponse::from)
+                .toList();
+    }
+
+    public TarefaResponse alternarConclusao(int id) {
+        Tarefa tarefa = buscarOuLancarExcecao(id);
+        tarefa.setConcluida(!tarefa.isConcluida());
+        Tarefa atualizada = repository.save(tarefa);
+        return TarefaResponse.from(atualizada);
+    }
+
+    public TarefaResponse editarTarefa(int id, TarefaRequest request) {
+        validarHorarios(request.horaInicio(), request.horaFim());
+
+        Tarefa tarefa = buscarOuLancarExcecao(id);
+        tarefa.setDescricao(request.descricao().trim());
+        tarefa.setHoraInicio(request.horaInicio());
+        tarefa.setHoraFim(request.horaFim());
+
+        Tarefa atualizada = repository.save(tarefa);
+        return TarefaResponse.from(atualizada);
+    }
+
+    public void removerTarefa(int id) {
+        Tarefa tarefa = buscarOuLancarExcecao(id);
+        repository.delete(tarefa);
+    }
+
+    private void validarHorarios(LocalTime horaInicio, LocalTime horaFim) {
         if (horaInicio != null && horaFim != null && horaFim.isBefore(horaInicio)) {
-            return false; // Impede término antes do início
+            throw new HorarioInvalidoException("O horário de término não pode ser antes do início.");
         }
-        Tarefa tarefa = new Tarefa(descricao.trim(), horaInicio, horaFim);
-        repository.save(tarefa);
-        return true;
     }
 
-    public List<Tarefa> listarTarefas(){
-        return repository.findAll(Sort.by("id"));
-    }
-
-    public boolean alternarConclusao(int id){
-        Tarefa tarefa = repository.findById(id).orElse(null);
-        if(tarefa != null){
-            tarefa.setConcluida(!tarefa.isConcluida());
-            repository.save(tarefa);
-            return true;
-        }
-        return false;
-    }
-
-    public boolean editarTarefa(int id, String novaDescricao, LocalTime horaInicio, LocalTime horaFim){
-        if (novaDescricao == null || novaDescricao.trim().isEmpty()){
-            return false;
-        }
-
-        if (horaInicio != null && horaFim != null && horaFim.isBefore(horaInicio)) {
-            return false;
-        }
-        Tarefa tarefa = repository.findById(id).orElse(null);
-        if(tarefa == null){
-            return false;
-        }
-        tarefa.setDescricao(novaDescricao.trim());
-        tarefa.setHoraInicio(horaInicio);
-        tarefa.setHoraFim(horaFim);
-        repository.save(tarefa);
-
-        return true;
-    }
-
-    public boolean removerTarefa(int id){
-        Tarefa tarefa = repository.findById(id).orElse(null);
-        if(tarefa != null){
-            repository.delete(tarefa);
-            return true;
-        }
-        return false;
+    private Tarefa buscarOuLancarExcecao(int id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new TarefaNaoEncontradaException(id));
     }
 }
