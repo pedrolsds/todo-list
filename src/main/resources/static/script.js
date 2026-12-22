@@ -29,11 +29,20 @@ let tarefaEditandoId = null;
 let timerAviso;
 
 // 1. COMUNICAÇÃO COM A API JAVA
+async function lerMensagemErro(resposta, mensagemPadrao) {
+    try {
+        const erro = await resposta.json();
+        return erro.mensagem || mensagemPadrao;
+    } catch {
+        return mensagemPadrao;
+    }
+}
+
 async function carregarTarefas() {
     try {
         const resposta = await fetch(API_URL);
         if (!resposta.ok) {
-            throw new Error(`Erro ao carregar tarefas: ${resposta.status}`);
+            throw new Error(await lerMensagemErro(resposta, "Não foi possível carregar as tarefas."));
         }
 
         todasTarefas = await resposta.json();
@@ -41,7 +50,7 @@ async function carregarTarefas() {
         renderizarLista();
     } catch (erro) {
         console.error(erro);
-        mostrarAviso("Não foi possível conectar ao servidor.", true);
+        mostrarAviso(erro.message || "Não foi possível conectar ao servidor.", true);
         renderizarVazio("Não foi possível carregar as tarefas.");
     }
 }
@@ -61,12 +70,7 @@ async function adicionarTarefa(descricao, horaInicio, horaFim) {
         });
 
         if (!resposta.ok) {
-            throw new Error(`Erro ao adicionar tarefa: ${resposta.status}`);
-        }
-
-        const salvou = await resposta.json();
-        if (!salvou) {
-            mostrarAviso("Verifique os dados: o término não pode ser antes do início.", true);
+            mostrarAviso(await lerMensagemErro(resposta, "Erro ao adicionar tarefa."), true);
             return false;
         }
 
@@ -74,7 +78,7 @@ async function adicionarTarefa(descricao, horaInicio, horaFim) {
         return true;
     } catch (erro) {
         console.error(erro);
-        mostrarAviso("Erro ao adicionar tarefa.", true);
+        mostrarAviso("Não foi possível conectar ao servidor.", true);
         return false;
     }
 }
@@ -86,19 +90,14 @@ async function alternarTarefa(id) {
         });
 
         if (!resposta.ok) {
-            throw new Error(`Erro ao atualizar status da tarefa: ${resposta.status}`);
-        }
-
-        const alterou = await resposta.json();
-        if (!alterou) {
-            mostrarAviso("Tarefa não encontrada.", true);
+            mostrarAviso(await lerMensagemErro(resposta, "Erro ao atualizar tarefa."), true);
             return;
         }
 
         await carregarTarefas();
     } catch (erro) {
         console.error(erro);
-        mostrarAviso("Erro ao atualizar tarefa.", true);
+        mostrarAviso("Não foi possível conectar ao servidor.", true);
     }
 }
 
@@ -117,12 +116,7 @@ async function editarTarefa(id, descricao, horaInicio, horaFim) {
         });
 
         if (!resposta.ok) {
-            throw new Error(`Erro ao editar tarefa: ${resposta.status}`);
-        }
-
-        const editou = await resposta.json();
-        if (!editou) {
-            mostrarAviso("Verifique os dados: o término não pode ser antes do início.", true);
+            mostrarAviso(await lerMensagemErro(resposta, "Erro ao editar tarefa."), true);
             return false;
         }
 
@@ -132,7 +126,7 @@ async function editarTarefa(id, descricao, horaInicio, horaFim) {
         return true;
     } catch (erro) {
         console.error(erro);
-        mostrarAviso("Erro ao editar tarefa.", true);
+        mostrarAviso("Não foi possível conectar ao servidor.", true);
         return false;
     }
 }
@@ -144,12 +138,7 @@ async function removerTarefa(id) {
         });
 
         if (!resposta.ok) {
-            throw new Error(`Erro ao remover tarefa: ${resposta.status}`);
-        }
-
-        const removeu = await resposta.json();
-        if (!removeu) {
-            mostrarAviso("Tarefa não encontrada.", true);
+            mostrarAviso(await lerMensagemErro(resposta, "Erro ao remover tarefa."), true);
             return;
         }
 
@@ -160,7 +149,7 @@ async function removerTarefa(id) {
         await carregarTarefas();
     } catch (erro) {
         console.error(erro);
-        mostrarAviso("Erro ao remover tarefa.", true);
+        mostrarAviso("Não foi possível conectar ao servidor.", true);
     }
 }
 
