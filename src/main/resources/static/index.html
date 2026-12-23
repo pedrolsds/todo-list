@@ -52,20 +52,78 @@
                 </button>
             </div>
 
+            <div class="form-metadados">
+                <label class="campo-inline" for="input-data">
+                    <span>Data</span>
+                    <input type="date" id="input-data">
+                </label>
+                <label class="campo-inline" for="input-prioridade">
+                    <span>Prioridade</span>
+                    <select id="input-prioridade">
+                        <option value="BAIXA">Baixa</option>
+                        <option value="MEDIA" selected>Média</option>
+                        <option value="ALTA">Alta</option>
+                    </select>
+                </label>
+                <label class="campo-inline" for="input-categoria">
+                    <span>Categoria</span>
+                    <select id="input-categoria">
+                        <option value="">Sem categoria</option>
+                    </select>
+                </label>
+            </div>
+
             <div class="form-horarios">
-                <label class="campo-hora" for="input-inicio">
+                <label class="campo-inline" for="input-inicio">
                     <span>Início</span>
                     <input type="time" id="input-inicio">
                 </label>
-                <label class="campo-hora" for="input-fim">
+                <label class="campo-inline" for="input-fim">
                     <span>Término</span>
                     <input type="time" id="input-fim">
                 </label>
-                <span class="hora-opcional">Horários opcionais</span>
+                <span class="campo-dica">Data, categoria e horários opcionais</span>
             </div>
         </form>
 
-        <nav class="filtros" aria-label="Filtrar tarefas">
+        <details class="categorias-painel">
+            <summary>Gerenciar categorias</summary>
+            <div class="categorias-conteudo">
+                <form id="form-categoria" class="form-categoria">
+                    <input
+                        type="text"
+                        id="input-nova-categoria"
+                        placeholder="Nova categoria..."
+                        autocomplete="off"
+                        maxlength="60"
+                        required
+                    >
+                    <button type="submit" class="btn-secundario">Criar</button>
+                </form>
+                <ul id="lista-categorias" class="lista-categorias"></ul>
+            </div>
+        </details>
+
+        <section class="barra-busca" aria-label="Buscar e filtrar tarefas">
+            <input
+                type="search"
+                id="input-busca"
+                placeholder="Buscar por descrição..."
+                autocomplete="off"
+            >
+            <select id="filtro-prioridade" aria-label="Filtrar por prioridade">
+                <option value="">Prioridade: todas</option>
+                <option value="ALTA">Alta</option>
+                <option value="MEDIA">Média</option>
+                <option value="BAIXA">Baixa</option>
+            </select>
+            <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                <option value="">Categoria: todas</option>
+            </select>
+            <button type="button" id="btn-limpar-filtros" class="btn-limpar" hidden>Limpar</button>
+        </section>
+
+        <nav class="filtros" aria-label="Filtrar por status">
             <button type="button" class="btn-filtro ativo" data-filtro="todas">
                 Todas <span class="badge" id="cont-todas">0</span>
             </button>

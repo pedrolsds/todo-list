@@ -46,4 +46,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
+     @ExceptionHandler(CategoriaNaoEncontradaException.class)
+
+    public  ResponseEntity<ErroResponse> categoriaNaoEncontrada(CategoriaNaoEncontradaException ex){
+        ErroResponse erro = new ErroResponse(HttpStatus.NOT_FOUND.value(), "Não encontrado", ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+    }
+
+    @ExceptionHandler(CategoriaDuplicadaException.class)
+
+    public  ResponseEntity<ErroResponse> categoriaNaoEncontrada(CategoriaDuplicadaException ex){
+        ErroResponse erro = new ErroResponse(HttpStatus.CONFLICT.value(), "Conflito", ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
+    }
+
 }

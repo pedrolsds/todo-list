@@ -1,6 +1,7 @@
 package br.com.todolist.controller;
 
 import java.net.URI;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,10 +12,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.todolist.dto.TarefaRequest;
 import br.com.todolist.dto.TarefaResponse;
+import br.com.todolist.model.Prioridade;
 import br.com.todolist.service.TarefaService;
 import jakarta.validation.Valid;
 
@@ -29,8 +32,15 @@ public class TarefaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<TarefaResponse>> listarTarefas() {
-        return ResponseEntity.ok(service.listarTarefas());
+    public ResponseEntity<List<TarefaResponse>> listarTarefas(
+    @RequestParam(required = false) Boolean concluida,
+    @RequestParam(required = false) Prioridade prioridade,
+    @RequestParam(required = false) Integer categoriaId,
+    @RequestParam(required = false) LocalDate dataVencimento,
+    @RequestParam(required = false) String busca) {
+        return ResponseEntity.ok(
+        service.listarTarefas(concluida, prioridade, categoriaId, dataVencimento, busca)
+        );
     }
 
     @PostMapping
