@@ -15,10 +15,13 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.todolist.dto.CategoriaRequest;
 import br.com.todolist.dto.CategoriaResponse;
 import br.com.todolist.service.CategoriaService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/categorias")
+@Tag(name = "Categorias", description = "Listagem, criação e remoção de categorias")
+
 public class CategoriaController {
 
     private final CategoriaService service;

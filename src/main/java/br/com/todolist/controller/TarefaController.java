@@ -19,10 +19,13 @@ import br.com.todolist.dto.TarefaRequest;
 import br.com.todolist.dto.TarefaResponse;
 import br.com.todolist.model.Prioridade;
 import br.com.todolist.service.TarefaService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/tarefas")
+@Tag(name = "Tarefas", description = "Cadastro, listagem com filtros, edição, alternância de conclusão e remoção de tarefas")
+
 public class TarefaController {
 
     private final TarefaService service;
